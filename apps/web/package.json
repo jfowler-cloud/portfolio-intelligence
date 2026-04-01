@@ -23,7 +23,7 @@
     "@aws-sdk/lib-dynamodb": "^3.1007.0",
     "@cloudscape-design/collection-hooks": "^1.0.0",
     "@cloudscape-design/components": "^3.0.1205",
-    "@cloudscape-design/design-tokens": "^3.0.0",
+    "@cloudscape-design/design-tokens": "^3.0.75",
     "@cloudscape-design/global-styles": "^1.0.0",
     "aws-amplify": "^6.16.3",
     "mermaid": "^11.4.0",
