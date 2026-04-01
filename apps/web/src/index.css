@@ -1,0 +1,356 @@
+/* ── PI Design Tokens ────────────────────────────────────────────── */
+:root {
+  --pi-bg-primary: #0f1419;
+  --pi-bg-secondary: #1e2228;
+  --pi-bg-surface: #16191f;
+  --pi-bg-elevated: #1a2332;
+  --pi-border: #414d5c;
+  --pi-border-light: #2d3139;
+  --pi-text-primary: #e8eaed;
+  --pi-text-secondary: #b4b8bf;
+  --pi-text-muted: #8c8c8c;
+  --pi-accent: #0972d3;
+  --pi-danger: #e8001c;
+  --pi-success: #29a368;
+  --pi-warning: #f89256;
+}
+
+body.pi-light {
+  --pi-bg-primary: #f9fafb;
+  --pi-bg-secondary: #ffffff;
+  --pi-bg-surface: #ffffff;
+  --pi-bg-elevated: #f2f3f3;
+  --pi-border: #d1d5db;
+  --pi-border-light: #e5e7eb;
+  --pi-text-primary: #0f141a;
+  --pi-text-secondary: #5f6b7a;
+  --pi-text-muted: #687078;
+  --pi-accent: #0972d3;
+  --pi-danger: #d91515;
+  --pi-success: #037f0c;
+  --pi-warning: #d97706;
+}
+
+/* ── Amplify Authenticator — dark mode + red accent ──────────────── */
+[data-amplify-authenticator] {
+  --amplify-colors-brand-primary-10: #fff1f1;
+  --amplify-colors-brand-primary-20: #ffe0e0;
+  --amplify-colors-brand-primary-40: #ff9a9a;
+  --amplify-colors-brand-primary-60: #ff5c5c;
+  --amplify-colors-brand-primary-80: #e8001c;
+  --amplify-colors-brand-primary-90: #cc0018;
+  --amplify-colors-brand-primary-100: #a80014;
+  --amplify-colors-background-primary: #0f1419;
+  --amplify-colors-background-secondary: #16191f;
+  --amplify-colors-font-primary: #e8eaed;
+  --amplify-colors-font-secondary: #b4b8bf;
+  --amplify-colors-border-primary: #414d5c;
+  --amplify-colors-border-secondary: #2d3139;
+  --amplify-components-authenticator-router-background-color: #16191f;
+  --amplify-components-authenticator-router-border-color: #2d3139;
+  --amplify-components-button-primary-background-color: #e8001c;
+  --amplify-components-button-primary-hover-background-color: #cc0018;
+  --amplify-components-button-link-color: #ff5c5c;
+  --amplify-components-fieldcontrol-border-color: #414d5c;
+  --amplify-components-fieldcontrol-color: #e8eaed;
+  --amplify-components-fieldcontrol-focus-border-color: #e8001c;
+  --amplify-components-tabs-item-active-border-color: #e8001c;
+  --amplify-components-tabs-item-active-color: #e8001c;
+  --amplify-components-tabs-item-color: #b4b8bf;
+  --amplify-components-tabs-item-hover-color: #ff5c5c;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0f1419;
+}
+
+[data-amplify-authenticator] [data-amplify-router] {
+  background-color: #16191f;
+  border: 1px solid #2d3139;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+[data-amplify-authenticator] input {
+  background-color: #1e2228 !important;
+  color: #e8eaed !important;
+  border-color: #414d5c !important;
+}
+
+[data-amplify-authenticator] input:focus {
+  border-color: #e8001c !important;
+  box-shadow: 0 0 0 2px rgba(232, 0, 28, 0.2) !important;
+}
+
+[data-amplify-authenticator] label {
+  color: #b4b8bf !important;
+}
+
+[data-amplify-authenticator] .amplify-heading {
+  color: #e8eaed !important;
+}
+
+[data-amplify-authenticator] .amplify-text {
+  color: #b4b8bf !important;
+}
+
+[data-amplify-authenticator] [data-amplify-footer] {
+  color: #b4b8bf;
+}
+
+/* ── Red accent Cloudscape theme ──────────────────────────────────
+   Override Cloudscape's primary color scale to red everywhere.
+   Matches portfolio-wide dark mode + red accent standard.
+─────────────────────────────────────────────────────────────────── */
+html body {
+  --color-primary-50-1y05xv: #fff1f1 !important;
+  --color-primary-100-f62fz9: #ffe0e0 !important;
+  --color-primary-200-vubr4w: #ffc5c5 !important;
+  --color-primary-300-5q65ox: #ff9a9a !important;
+  --color-primary-400-n8h4bx: #ff5c5c !important;
+  --color-primary-500-q9c16y: #e8001c !important;
+  --color-primary-600-1lcy1k: #cc0018 !important;
+  --color-primary-700-n6k121: #a80014 !important;
+  --color-primary-800-j9rj38: #8a0010 !important;
+  --color-primary-900-a5kqrr: #6b000c !important;
+}
+
+/* Fix TopNavigation title truncation */
+[class*="awsui_identity"] {
+  overflow: visible !important;
+  max-width: none !important;
+  min-width: 200px !important;
+}
+[class*="awsui_identity"] [class*="awsui_title"] {
+  overflow: visible !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+}
+[class*="awsui_identity"] a {
+  overflow: visible !important;
+  max-width: none !important;
+}
+
+/* ── TopNavigation light mode fix ─────────────────────────────────
+   In light mode, reset the nav bar to white with dark text.
+─────────────────────────────────────────────────────────────────── */
+body.pi-light .awsui-context-top-navigation {
+  --color-background-container-content-6u8rvp: #ffffff !important;
+  --color-background-container-header-gs3mbe: #ffffff !important;
+  --color-text-body-default-vvtq8u: #0f141a !important;
+  --color-text-interactive-default-ugh9wp: #0f141a !important;
+  --color-text-interactive-hover-6naf7i: #0f141a !important;
+  --color-text-interactive-inverted-default-xlc0d5: #0f141a !important;
+  --color-text-interactive-inverted-hover-65rnp7: #0f141a !important;
+  --color-border-divider-default-nr68jt: #d1d5db !important;
+  --color-background-button-normal-default-7f99mv: transparent !important;
+  --color-background-button-normal-hover-53op9s: #f2f3f3 !important;
+  --color-background-button-normal-active-5imwxd: #e9ebed !important;
+}
+
+body.pi-light [class*="awsui_top-navigation"] {
+  background: #ffffff !important;
+  border-block-end-color: #d1d5db !important;
+}
+
+body.pi-light [class*="awsui_top-navigation"] [class*="awsui_title"],
+body.pi-light [class*="awsui_top-navigation"] [class*="awsui_identity-link"],
+body.pi-light [class*="awsui_top-navigation"] a,
+body.pi-light [class*="awsui_top-navigation"] button,
+body.pi-light [class*="awsui_top-navigation"] [class*="awsui_text"],
+body.pi-light [class*="awsui_top-navigation"] [class*="awsui_utility-link-icon"] {
+  color: #0f141a !important;
+}
+
+/* ── Mobile responsive ─────────────────────────────────────────── */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+@media (max-width: 600px) {
+  [class*="awsui_content-wrapper"] {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  [class*="awsui_identity"] {
+    min-width: 120px !important;
+  }
+}
+
+/* ── Chat markdown styling ────────────────────────────────────────── */
+.chat-markdown {
+  line-height: 1.6;
+  font-size: 14px;
+  overflow-x: auto;
+  word-wrap: break-word;
+}
+.chat-markdown p { margin: 0 0 8px 0; }
+.chat-markdown p:last-child { margin-bottom: 0; }
+.chat-markdown strong { font-weight: 700; }
+.chat-markdown ul, .chat-markdown ol { margin: 4px 0 8px 0; padding-left: 20px; }
+.chat-markdown li { margin: 2px 0; }
+.chat-markdown h1, .chat-markdown h2, .chat-markdown h3,
+.chat-markdown h4, .chat-markdown h5, .chat-markdown h6 {
+  margin: 12px 0 4px 0;
+  font-weight: 700;
+}
+.chat-markdown h3 { font-size: 15px; }
+.chat-markdown h4 { font-size: 14px; }
+.chat-markdown code {
+  background: rgba(255,255,255,0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.chat-markdown pre {
+  background: rgba(0,0,0,0.3);
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+.chat-markdown pre code {
+  background: none;
+  padding: 0;
+}
+.chat-markdown hr { border: none; border-top: 1px solid rgba(255,255,255,0.15); margin: 12px 0; }
+.chat-markdown table { border-collapse: collapse; margin: 8px 0; width: 100%; }
+.chat-markdown th, .chat-markdown td { border: 1px solid rgba(255,255,255,0.15); padding: 6px 10px; text-align: left; font-size: 13px; }
+.chat-markdown th { font-weight: 700; background: rgba(255,255,255,0.05); }
+
+.pi-light .chat-markdown code { background: rgba(0,0,0,0.07); }
+.pi-light .chat-markdown pre { background: rgba(0,0,0,0.05); }
+.pi-light .chat-markdown hr { border-top-color: rgba(0,0,0,0.15); }
+.pi-light .chat-markdown th, .pi-light .chat-markdown td { border-color: rgba(0,0,0,0.15); }
+.pi-light .chat-markdown th { background: rgba(0,0,0,0.04); }
+
+/* ── Light mode Authenticator polish ──────────────────────────────── */
+body.pi-light [data-amplify-authenticator] {
+  --amplify-colors-background-primary: var(--pi-bg-primary);
+  --amplify-colors-background-secondary: var(--pi-bg-secondary);
+  --amplify-colors-font-primary: var(--pi-text-primary);
+  --amplify-colors-font-secondary: var(--pi-text-secondary);
+  --amplify-colors-border-primary: var(--pi-border);
+  --amplify-components-authenticator-router-background-color: var(--pi-bg-secondary);
+  --amplify-components-authenticator-router-border-color: var(--pi-border-light);
+  --amplify-components-fieldcontrol-border-color: var(--pi-border);
+  --amplify-components-fieldcontrol-color: var(--pi-text-primary);
+  background-color: var(--pi-bg-primary);
+}
+body.pi-light [data-amplify-authenticator] [data-amplify-router] {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+body.pi-light [data-amplify-authenticator] input {
+  background-color: #f9fafb !important;
+  color: var(--pi-text-primary) !important;
+  border-color: var(--pi-border) !important;
+}
+
+/* ── Empty state illustrations ───────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  gap: 16px;
+}
+.empty-state-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  opacity: 0.6;
+}
+body:not(.pi-light) .empty-state-icon { background: rgba(255,255,255,0.05); }
+body.pi-light .empty-state-icon { background: rgba(0,0,0,0.04); }
+.empty-state-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+.empty-state-description {
+  font-size: 13px;
+  opacity: 0.7;
+  max-width: 360px;
+  line-height: 1.5;
+}
+
+/* ── Toast container ─────────────────────────────────────────────── */
+.toast-container {
+  position: fixed;
+  top: 60px;
+  right: 16px;
+  z-index: 9999;
+  max-width: 420px;
+  width: 100%;
+  pointer-events: none;
+}
+.toast-container > * {
+  pointer-events: auto;
+}
+.toast-item {
+  animation: toast-slide-in 0.3s ease;
+}
+@keyframes toast-slide-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ── Keyboard shortcut hints ─────────────────────────────────────── */
+.kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+body:not(.pi-light) .kbd { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #b4b8bf; }
+body.pi-light .kbd { background: rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.12); color: #5f6b7a; }
+
+/* ── Session sidebar styles ──────────────────────────────────────── */
+.session-item {
+  transition: background-color 0.15s ease;
+}
+.session-item:hover {
+  background-color: var(--pi-bg-elevated) !important;
+}
+.session-item:hover .session-actions {
+  opacity: 1 !important;
+}
+.session-time {
+  opacity: 0.65;
+  font-size: 11px;
+}
+
+/* ── Responsive media queries ────────────────────────────────────── */
+@media (max-width: 768px) {
+  [class*="awsui_column-layout"] {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .chat-sidebar { display: none !important; }
+  [class*="awsui_split-panel"] {
+    max-width: 100% !important;
+  }
+}
+@media (max-width: 480px) {
+  [class*="awsui_identity"] [class*="awsui_title"] {
+    font-size: 14px !important;
+  }
+}
+
+/* Smooth theme transitions */
+.theme-transitioning,
+.theme-transitioning * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Intelligence Hub — Architecture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0e1a;
+            color: #c8cdd8;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1025 0%, #0f1a2e 50%, #0a1628 100%);
+            border-bottom: 1px solid rgba(232, 0, 28, 0.3);
+            padding: 3rem 2rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #e8001c, #ff4060, #e8001c, transparent);
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 50% 80%, rgba(232, 0, 28, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .header h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #e8001c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.05rem;
+            color: #8a92a6;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, #111827, #0d1320);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 1.4rem 1.2rem;
+            text-align: center;
+            transition: border-color 0.3s, transform 0.2s;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(232, 0, 28, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #e8001c;
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .section-title .accent {
+            color: #e8001c;
+        }
+
+        /* 2x2 Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.3s, transform 0.2s;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .card-top-border {
+            height: 3px;
+        }
+
+        .card-top-border.agents { background: linear-gradient(90deg, #e8001c, #ff4060); }
+        .card-top-border.functions { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+        .card-top-border.infra { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+        .card-top-border.web { background: linear-gradient(90deg, #10b981, #34d399); }
+
+        .card-body {
+            padding: 1.4rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .card-badge {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-agents { background: rgba(232, 0, 28, 0.15); color: #ff6b7d; }
+        .badge-functions { background: rgba(59, 130, 246, 0.15); color: #93bbfd; }
+        .badge-infra { background: rgba(139, 92, 246, 0.15); color: #c4b5fd; }
+        .badge-web { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+
+        .card-list {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .card-list li {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            padding: 0.25rem 0;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .card-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #334155;
+        }
+
+        .card-list li code {
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+            font-size: 0.78rem;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 0.1rem 0.35rem;
+            border-radius: 4px;
+        }
+
+        /* Coverage Bar */
+        .coverage-section {
+            margin-top: 0.5rem;
+        }
+
+        .coverage-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+
+        .coverage-bar {
+            height: 6px;
+            background: #1e293b;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .coverage-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.6s ease;
+        }
+
+        .coverage-fill.agents { background: linear-gradient(90deg, #e8001c, #ff4060); }
+        .coverage-fill.functions { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+        .coverage-fill.infra { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+        .coverage-fill.web { background: linear-gradient(90deg, #10b981, #34d399); }
+
+        /* Tables */
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .styled-table thead th {
+            background: #111827;
+            color: #94a3b8;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            padding: 0.8rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .styled-table tbody td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+            color: #c8cdd8;
+        }
+
+        .styled-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .styled-table code {
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+            font-size: 0.78rem;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 0.1rem 0.35rem;
+            border-radius: 4px;
+        }
+
+        .table-container {
+            background: #111827;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .ttl-badge {
+            font-size: 0.72rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 9999px;
+            font-weight: 500;
+        }
+
+        .ttl-yes { background: rgba(59, 130, 246, 0.12); color: #7aafff; }
+        .ttl-no { background: rgba(100, 116, 139, 0.15); color: #64748b; }
+
+        /* Source Status */
+        .source-active {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            margin-right: 0.4rem;
+            box-shadow: 0 0 6px rgba(16, 185, 129, 0.4);
+        }
+
+        .source-self {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e8001c;
+            margin-right: 0.4rem;
+            box-shadow: 0 0 6px rgba(232, 0, 28, 0.4);
+        }
+
+        /* Tier badges */
+        .tier-badge {
+            font-size: 0.72rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 9999px;
+            font-weight: 600;
+        }
+
+        .tier-testing { background: rgba(59, 130, 246, 0.15); color: #93bbfd; }
+        .tier-optimized { background: rgba(139, 92, 246, 0.15); color: #c4b5fd; }
+        .tier-premium { background: rgba(232, 0, 28, 0.15); color: #ff6b7d; }
+
+        /* Tech Stack Pills */
+        .pill-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .pill {
+            font-size: 0.78rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            border: 1px solid;
+            transition: transform 0.2s;
+        }
+
+        .pill:hover { transform: translateY(-1px); }
+
+        .pill-frontend { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
+        .pill-backend { background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.25); color: #93bbfd; }
+        .pill-ai { background: rgba(232, 0, 28, 0.1); border-color: rgba(232, 0, 28, 0.25); color: #ff6b7d; }
+        .pill-infra { background: rgba(139, 92, 246, 0.1); border-color: rgba(139, 92, 246, 0.25); color: #c4b5fd; }
+        .pill-tool { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.25); color: #fcd34d; }
+
+        /* Architecture Decisions */
+        .decision-list {
+            list-style: none;
+        }
+
+        .decision-list li {
+            background: #111827;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.6rem;
+            font-size: 0.88rem;
+            color: #94a3b8;
+            transition: border-color 0.3s;
+        }
+
+        .decision-list li:hover {
+            border-color: rgba(232, 0, 28, 0.3);
+        }
+
+        .decision-list li strong {
+            color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid #1e293b;
+            margin-top: 2rem;
+            color: #475569;
+            font-size: 0.8rem;
+        }
+
+        .footer .heart {
+            color: #e8001c;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .card-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Portfolio Intelligence Hub</h1>
+        <p class="subtitle">Cross-project analytics chatbot for portfolio leadership</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-number">1</div>
+                <div class="stat-label">Agent</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">8</div>
+                <div class="stat-label">Functions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4</div>
+                <div class="stat-label">CDK Stacks</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Data Sources</div>
+            </div>
+        </div>
+
+        <!-- 2x2 Card Grid -->
+        <div class="card-grid">
+
+            <!-- Agents Card -->
+            <div class="card">
+                <div class="card-top-border agents"></div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <span class="card-title">Agents</span>
+                        <span class="card-badge badge-agents">Python 3.12+</span>
+                    </div>
+                    <ul class="card-list">
+                        <li><code>chat_agent</code> &mdash; Strands conversational Q&A with tool use</li>
+                        <li>Tools: <code>search_documents</code>, <code>get_project_metrics</code></li>
+                        <li>Tools: <code>generate_chart_config</code>, <code>get_recent_findings</code></li>
+                        <li>Shared: Pydantic config, DynamoDB helpers, embedding helpers</li>
+                        <li>Titan Embeddings v2 client, cosine similarity, S3 vector loader</li>
+                    </ul>
+                    <div class="coverage-section">
+                        <div class="coverage-label"><span>Test Coverage</span><span>agents</span></div>
+                        <div class="coverage-bar"><div class="coverage-fill agents" style="width: 72%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Functions Card -->
+            <div class="card">
+                <div class="card-top-border functions"></div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <span class="card-title">Functions</span>
+                        <span class="card-badge badge-functions">8 Lambdas</span>
+                    </div>
+                    <ul class="card-list">
+                        <li><code>chat_handler</code> &mdash; Invokes chat agent, stores response</li>
+                        <li><code>get_session</code> / <code>list_sessions</code> &mdash; Session retrieval</li>
+                        <li><code>trigger_ingestion</code> &mdash; Manual ingestion (admin)</li>
+                        <li><code>ingest_data</code> &mdash; Scheduled: embed and store documents</li>
+                        <li><code>get_config</code> / <code>update_config</code> &mdash; Runtime config</li>
+                        <li><code>seed_sources</code> &mdash; CDK custom resource</li>
+                    </ul>
+                    <div class="coverage-section">
+                        <div class="coverage-label"><span>Test Coverage</span><span>functions</span></div>
+                        <div class="coverage-bar"><div class="coverage-fill functions" style="width: 80%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Infra Card -->
+            <div class="card">
+                <div class="card-top-border infra"></div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <span class="card-title">Infrastructure</span>
+                        <span class="card-badge badge-infra">CDK v2</span>
+                    </div>
+                    <ul class="card-list">
+                        <li><code>auth-stack</code> &mdash; Cognito User Pool + Identity Pool + groups</li>
+                        <li><code>database-stack</code> &mdash; DynamoDB tables, S3 buckets, CloudFront</li>
+                        <li><code>functions-stack</code> &mdash; Lambdas + layers + cross-table IAM</li>
+                        <li><code>workflow-stack</code> &mdash; Step Functions + EventBridge schedule</li>
+                        <li>Lambda layers: shared (pydantic, powertools) + agents (strands)</li>
+                    </ul>
+                    <div class="coverage-section">
+                        <div class="coverage-label"><span>Test Coverage</span><span>infra</span></div>
+                        <div class="coverage-bar"><div class="coverage-fill infra" style="width: 85%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Web Card -->
+            <div class="card">
+                <div class="card-top-border web"></div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <span class="card-title">Web Frontend</span>
+                        <span class="card-badge badge-web">React 19</span>
+                    </div>
+                    <ul class="card-list">
+                        <li><code>ChatInterface</code> &mdash; Chat bubbles, input, send</li>
+                        <li><code>OutputPanel</code> &mdash; Recharts charts, tables, Mermaid diagrams</li>
+                        <li><code>SessionList</code> &mdash; Date-grouped past sessions</li>
+                        <li><code>DashboardView</code> &mdash; Pre-built metric cards</li>
+                        <li><code>AdminSources</code> &mdash; Source status, manual trigger</li>
+                    </ul>
+                    <div class="coverage-section">
+                        <div class="coverage-label"><span>Test Coverage</span><span>web</span></div>
+                        <div class="coverage-bar"><div class="coverage-fill web" style="width: 68%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- DynamoDB Tables -->
+        <div class="section">
+            <h2 class="section-title"><span class="accent">#</span> DynamoDB Tables</h2>
+            <div class="table-container">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Table</th>
+                            <th>Partition Key</th>
+                            <th>Sort Key</th>
+                            <th>TTL</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>PI-Documents</code></td>
+                            <td><code>sourceId</code></td>
+                            <td><code>documentId</code> (ULID)</td>
+                            <td><span class="ttl-badge ttl-yes">180 days</span></td>
+                            <td>Ingested document text + metadata</td>
+                        </tr>
+                        <tr>
+                            <td><code>PI-ChatSessions</code></td>
+                            <td><code>userId</code></td>
+                            <td><code>sessionId</code> (ULID)</td>
+                            <td><span class="ttl-badge ttl-yes">90 days</span></td>
+                            <td>Chat session metadata</td>
+                        </tr>
+                        <tr>
+                            <td><code>PI-ChatMessages</code></td>
+                            <td><code>sessionId</code></td>
+                            <td><code>messageId</code> (ULID)</td>
+                            <td><span class="ttl-badge ttl-yes">90 days</span></td>
+                            <td>Individual messages + outputData</td>
+                        </tr>
+                        <tr>
+                            <td><code>PI-IngestionRuns</code></td>
+                            <td><code>runId</code> (ULID)</td>
+                            <td>&mdash;</td>
+                            <td><span class="ttl-badge ttl-yes">90 days</span></td>
+                            <td>Ingestion audit trail</td>
+                        </tr>
+                        <tr>
+                            <td><code>PI-Config</code></td>
+                            <td><code>configKey</code></td>
+                            <td>&mdash;</td>
+                            <td><span class="ttl-badge ttl-no">None</span></td>
+                            <td>Runtime configuration</td>
+                        </tr>
+                        <tr>
+                            <td><code>PI-Sources</code></td>
+                            <td><code>sourceId</code></td>
+                            <td>&mdash;</td>
+                            <td><span class="ttl-badge ttl-no">None</span></td>
+                            <td>Data source definitions</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Data Sources -->
+        <div class="section">
+            <h2 class="section-title"><span class="accent">#</span> Data Sources</h2>
+            <div class="table-container">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Source</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Ingestion</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="source-active"></span>Project Status Portal</td>
+                            <td>External</td>
+                            <td>Test results, findings, coverage metrics</td>
+                            <td>EventBridge daily</td>
+                        </tr>
+                        <tr>
+                            <td><span class="source-active"></span>Idea Fairy</td>
+                            <td>External</td>
+                            <td>Ideas, evaluations, votes</td>
+                            <td>EventBridge daily</td>
+                        </tr>
+                        <tr>
+                            <td><span class="source-active"></span>Project Planner AI</td>
+                            <td>External</td>
+                            <td>Project plans, milestones, tasks</td>
+                            <td>EventBridge daily</td>
+                        </tr>
+                        <tr>
+                            <td><span class="source-active"></span>Scaffold AI</td>
+                            <td>External</td>
+                            <td>Generated scaffolds, templates</td>
+                            <td>EventBridge daily</td>
+                        </tr>
+                        <tr>
+                            <td><span class="source-self"></span>Portfolio Intelligence</td>
+                            <td>Self</td>
+                            <td>Own ingestion runs, chat analytics</td>
+                            <td>EventBridge daily</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Deployment Tiers -->
+        <div class="section">
+            <h2 class="section-title"><span class="accent">#</span> Deployment Tiers</h2>
+            <div class="table-container">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Tier</th>
+                            <th>Model</th>
+                            <th>Use Case</th>
+                            <th>Cost Profile</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tier-badge tier-testing">Testing</span></td>
+                            <td>Claude Haiku</td>
+                            <td>Development, CI/CD, smoke tests</td>
+                            <td>Lowest</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tier-badge tier-optimized">Optimized</span></td>
+                            <td>Claude Sonnet</td>
+                            <td>Daily usage, standard queries</td>
+                            <td>Balanced</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tier-badge tier-premium">Premium</span></td>
+                            <td>Claude Opus</td>
+                            <td>Complex analysis, leadership briefings</td>
+                            <td>Highest</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Architecture Decisions -->
+        <div class="section">
+            <h2 class="section-title"><span class="accent">#</span> Key Architecture Decisions</h2>
+            <ul class="decision-list">
+                <li><strong>No API Gateway</strong> &mdash; Frontend calls Lambda + DynamoDB directly via Cognito identity pool credentials</li>
+                <li><strong>Fire-and-poll pattern</strong> &mdash; Frontend invokes <code>chat_handler</code>, polls <code>get_session</code> at 2s intervals for response</li>
+                <li><strong>In-memory vector store</strong> &mdash; DynamoDB + S3 + cosine similarity in pure Python (corpus &lt;10K docs, no numpy)</li>
+                <li><strong>Config-driven adapters</strong> &mdash; Add a <code>dataSources</code> entry in config.json to onboard a new project</li>
+                <li><strong>Client-side rendering</strong> &mdash; Agent returns Recharts JSON config and Mermaid syntax, frontend renders visuals</li>
+                <li><strong>Incremental ingestion</strong> &mdash; Tracks <code>lastIngestedAt</code> per source in PI-Config table</li>
+            </ul>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="section">
+            <h2 class="section-title"><span class="accent">#</span> Tech Stack</h2>
+            <div class="pill-grid">
+                <span class="pill pill-frontend">React 19</span>
+                <span class="pill pill-frontend">Vite 7</span>
+                <span class="pill pill-frontend">Cloudscape 3</span>
+                <span class="pill pill-frontend">Recharts</span>
+                <span class="pill pill-frontend">Mermaid.js</span>
+                <span class="pill pill-frontend">Amplify Auth</span>
+                <span class="pill pill-backend">Python 3.12+</span>
+                <span class="pill pill-backend">Strands Agents</span>
+                <span class="pill pill-backend">Pydantic Settings</span>
+                <span class="pill pill-backend">Powertools</span>
+                <span class="pill pill-ai">Claude (Bedrock)</span>
+                <span class="pill pill-ai">Titan Embeddings v2</span>
+                <span class="pill pill-infra">CDK v2</span>
+                <span class="pill pill-infra">Step Functions</span>
+                <span class="pill pill-infra">EventBridge</span>
+                <span class="pill pill-infra">DynamoDB</span>
+                <span class="pill pill-infra">S3 + CloudFront</span>
+                <span class="pill pill-infra">Cognito</span>
+                <span class="pill pill-tool">uv</span>
+                <span class="pill pill-tool">pnpm</span>
+                <span class="pill pill-tool">Vitest</span>
+                <span class="pill pill-tool">Playwright</span>
+                <span class="pill pill-tool">Jest</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Portfolio Intelligence Hub &mdash; Architecture Overview</p>
+        <p style="margin-top: 0.4rem;">Built with <span class="heart">&hearts;</span> for portfolio leadership &middot; Powered by Claude on Bedrock</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: apps/web
+        run: npm ci
+      - name: Type check
+        working-directory: apps/web
+        run: npx tsc --noEmit
+      - name: Test
+        working-directory: apps/web
+        run: npm run test:coverage
+
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install
+        working-directory: apps/functions
+        run: uv sync --all-extras
+      - name: Lint
+        working-directory: apps/functions
+        run: uv run ruff check .
+      - name: Test
+        working-directory: apps/functions
+        run: uv run pytest tests/ --cov=. --cov-report=json -q
+
+  agents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install
+        working-directory: apps/agents
+        run: uv sync --all-extras
+      - name: Lint
+        working-directory: apps/agents
+        run: uv run ruff check .
+      - name: Test
+        working-directory: apps/agents
+        run: uv run pytest tests/ --cov=. --cov-report=json -q
+
+  infrastructure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: apps/infra
+        run: npm ci
+      - name: CDK synth
+        working-directory: apps/infra
+        run: npx cdk synth
+      - name: Test
+        working-directory: apps/infra
+        run: npm test
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: astral-sh/setup-uv@v5
+      - name: npm audit (frontend)
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm audit --audit-level=high
+      - name: pip-audit (functions)
+        working-directory: apps/functions
+        run: |
+          uv sync --all-extras
+          uv run pip-audit
+      - name: pip-audit (agents)
+        working-directory: apps/agents
+        run: |
+          uv sync --all-extras
+          uv run pip-audit

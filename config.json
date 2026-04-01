@@ -1,0 +1,65 @@
+{
+  "appName": "PortfolioIntelligence",
+  "deploymentTier": "testing",
+  "awsRegion": "us-east-1",
+  "testCommands": {
+    "agents": "cd apps/agents && uv run pytest tests/ --cov=. --cov-report=json -q",
+    "backend": "cd apps/functions && uv run pytest tests/ --cov=. --cov-report=json -q",
+    "frontend": "cd apps/web && npm run test:coverage",
+    "e2e": "cd apps/web && npm run test:e2e"
+  },
+  "dependencies": {
+    "sharedInfra": [],
+    "sharedLibs": [],
+    "upstreamProjects": ["project-status-portal", "idea-fairy", "project-planner-ai", "scaffold-ai"]
+  },
+  "dataSources": [
+    {
+      "id": "psp",
+      "name": "Project Status Portal",
+      "codecommitRepo": "project-status-portal",
+      "repoIndexAll": true,
+      "tables": [
+        { "tableName": "PSP-Projects", "fields": ["projectId", "name", "lastRunStatus", "lastCoverage"], "singleton": false },
+        { "tableName": "PSP-TestRuns", "fields": ["runId", "status", "createdAt", "summary"], "timeField": "createdAt" },
+        { "tableName": "PSP-Findings", "fields": ["findingId", "projectId", "severity", "type", "title", "description"], "timeField": "createdAt" }
+      ]
+    },
+    {
+      "id": "idea-fairy",
+      "name": "Idea Fairy",
+      "codecommitRepo": "idea-fairy",
+      "repoIndexAll": true,
+      "tables": [
+        { "tableName": "IF-Ideas", "fields": ["ideaId", "title", "status", "priorityScore", "category", "impactScore"], "timeField": "createdAt" },
+        { "tableName": "IF-LeadershipContext", "fields": ["contextId", "kpis", "initiatives"], "singleton": true },
+        { "tableName": "IF-ScoringHistory", "fields": ["runId", "ideasScored", "triggeredBy"], "timeField": "createdAt" }
+      ]
+    },
+    {
+      "id": "project-planner-ai",
+      "name": "Project Planner AI",
+      "codecommitRepo": "project-planner-ai",
+      "repoIndexAll": true,
+      "tables": [
+        { "tableName": "project-planner-plans", "fields": ["planId", "questionnaire", "recommended", "review_findings"], "timeField": "created_at" }
+      ]
+    },
+    {
+      "id": "scaffold-ai",
+      "name": "Scaffold AI",
+      "codecommitRepo": "scaffold-ai",
+      "repoIndexAll": true,
+      "tables": [
+        { "tableName": "scaffold-ai-sessions", "fields": ["sessionId", "status", "projectName", "techStack"], "timeField": "createdAt" }
+      ]
+    },
+    {
+      "id": "portfolio-intelligence",
+      "name": "Portfolio Intelligence",
+      "codecommitRepo": "portfolio-intelligence",
+      "repoIndexAll": true,
+      "tables": []
+    }
+  ]
+}
